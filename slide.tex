@@ -1,0 +1,260 @@
+\documentclass{ltjsreport}{beamer}
+\usepackage{luatexja-fontspec}
+\setmainjfont{Hiragino Mincho ProN}
+\setsansjfont{Hiragino Sans W3}
+
+\usepackage{beamerappendixnote}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{physics}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,backgrounds}
+\usepackage{float}
+
+\title{ストローと麻紐と輪ゴムを用いた新しいテンサグリティの構成}
+\author{小村, 坂元}
+\date{2026年1月15日}
+
+\begin{document}%スライド用のlatexにしろ
+
+\maketitle
+
+\chapter{序}
+
+\chapter{Preliminaries}
+
+\section{置換群}
+
+$4$交代群 $A_4$ は $4$ の偶置換全体からなる群であり、
+$12$ 個の置換から構成される。
+
+\[
+\begin{pmatrix}
+    1&2&3&4\\
+    1&2&3&4
+\end{pmatrix},~
+\begin{pmatrix}
+    1&2&3&4\\
+    1&3&4&2
+\end{pmatrix},~
+\begin{pmatrix}
+    1&2&3&4\\
+    1&4&3&2
+\end{pmatrix},~
+\begin{pmatrix}
+    1&2&3&4\\
+    2&1&4&3
+\end{pmatrix},~
+\begin{pmatrix}
+    1&2&3&4\\
+    2&3&1&4
+\end{pmatrix},~
+\begin{pmatrix}
+    1&2&3&4\\
+    2&4&3&1
+\end{pmatrix},~
+\]
+\[
+\begin{pmatrix}
+    1&2&3&4\\
+    3&1&2&4
+\end{pmatrix},~
+\begin{pmatrix}
+    1&2&3&4\\
+    3&2&4&1
+\end{pmatrix},~
+\begin{pmatrix}
+    1&2&3&4\\
+    3&4&1&2
+\end{pmatrix},~
+\begin{pmatrix}
+    1&2&3&4\\
+    4&1&3&2
+\end{pmatrix},~
+\begin{pmatrix}
+    1&2&3&4\\
+    4&2&1&3
+\end{pmatrix},~
+\begin{pmatrix}
+    1&2&3&4\\
+    4&3&2&1
+\end{pmatrix}.
+\]
+
+---
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  perm/.style={circle, draw, minimum size=8mm, font=\small, fill=white},
+  arrow/.style={-{Latex[length=3mm]}, shorten >=2pt},
+  redarrow/.style={arrow, red, thick},
+  bluearrow/.style={arrow, blue, ultra thick}
+]
+
+% ==== ノードを円形に配置 ====
+% foreach内の中括弧を避ける（日本語環境でのエラー回避）
+\node[perm] (n1234) at ({360/12*(0)}:5) {1234};
+\node[perm] (n2143) at ({360/12*(1)}:5) {2143};
+\node[perm] (n2314) at ({360/12*(2)}:5) {2314};
+\node[perm] (n1342) at ({360/12*(3)}:5) {1342};
+\node[perm] (n1423) at ({360/12*(4)}:5) {1423};
+\node[perm] (n2431) at ({360/12*(5)}:5) {2431};
+\node[perm] (n3124) at ({360/12*(6)}:5) {3124};
+\node[perm] (n3241) at ({360/12*(7)}:5) {3241};
+\node[perm] (n3412) at ({360/12*(8)}:5) {3412};
+\node[perm] (n4132) at ({360/12*(9)}:5) {4132};
+\node[perm] (n4213) at ({360/12*(10)}:5) {4213};
+\node[perm] (n4321) at ({360/12*(11)}:5) {4321};
+
+% ==== 赤線: (1423),(3241) の右掛け ====
+\begin{scope}[on background layer]
+  \path[redarrow] 
+    (n1234) edge (n1423)
+    (n1234) edge (n3241)
+    (n2143) edge (n2314)
+    (n2143) edge (n4132)
+    (n2314) edge (n2431)
+    (n2314) edge (n1342)
+    (n1342) edge (n1234)
+    (n1342) edge (n4321)
+    (n1423) edge (n1342)
+    (n1423) edge (n2431)
+    (n2431) edge (n2143)
+    (n2431) edge (n3412)
+    (n3124) edge (n3412)
+    (n3124) edge (n2143)
+    (n3241) edge (n3124)
+    (n3241) edge (n4213)
+    (n3412) edge (n3241)
+    (n3412) edge (n1423)
+    (n4132) edge (n4213)
+    (n4132) edge (n3124)
+    (n4213) edge (n4321)
+    (n4213) edge (n1234)
+    (n4321) edge (n4132)
+    (n4321) edge (n2314);
+\end{scope}
+
+% ==== 青線: (2314) の右掛け ====
+\begin{scope}
+  \path[bluearrow]
+    (n1234) edge (n2314)
+    (n2143) edge (n1423)
+    (n2314) edge (n3124)
+    (n1342) edge (n3412)
+    (n1423) edge (n4213)
+    (n2431) edge (n4321)
+    (n3124) edge (n1234)
+    (n3241) edge (n2431)
+    (n3412) edge (n4132)
+    (n4132) edge (n1342)
+    (n4213) edge (n2143)
+    (n4321) edge (n3241);
+\end{scope}
+
+% ==== 凡例 ====
+\node[anchor=west, align=left] at (7,0) {
+  \tikz{\draw[redarrow] (0,0)--(0.6,0);} \ (1423),(3241) の右掛け\\[2pt]
+  \tikz{\draw[bluearrow] (0,0)--(0.6,0);} \ (2314) の右掛け
+};
+
+\end{tikzpicture}
+\caption{$A_4$ の右掛けによる関係図（円形レイアウト）}
+\end{figure}
+
+
+
+\begin{table}[H]
+\centering
+\caption{$A_4$ の元と $(g_1,g_2,g_3)$ 表現の対応}
+\begin{tabular}{ccc}
+\hline
+置換 & 巡回表記 & $(a,b,c)$ による表現 \\ \hline
+(1234) & () & $(0,0,0)$ \\
+(2143) & $(1\ 2)(3\ 4)$ & $(0,1,0)$ \\
+(2314) & $(1\ 2\ 3)$ & $(1,0,0)$ \\
+(1342) & $(2\ 3\ 4)$ & $(2,1,0)$ \\
+(1423) & $(1\ 4\ 2)$ & $(1,1,1)$ \\
+(2431) & $(1\ 2\ 4)$ & $(2,0,1)$ \\
+(3124) & $(1\ 3)(2\ 4)$ & $(0,0,1)$ \\
+(3241) & $(1\ 4)(2\ 3)$ & $(0,1,1)$ \\
+(3412) & $(1\ 3\ 2)$ & $(2,0,0)$ \\
+(4132) & $(1\ 3\ 4)$ & $(1,1,0)$ \\
+(4213) & $(2\ 4\ 3)$ & $(1,0,1)$ \\
+(4321) & $(1\ 4\ 3)$ & $(2,1,1)$ \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  perm/.style={circle, draw, minimum size=8mm, font=\small, fill=white},
+  redarrow/.style={-{Latex[length=2mm]}, red, thick},
+  bluearrow/.style={-{Latex[length=2mm]}, blue, ultra thick},
+  every node/.style={align=center}
+]
+% === ノード配置（円形） ===
+\def\r{5}
+\node[perm] (n1234) at (90:\r) {1234\\$(0,0,0)$};
+\node[perm] (n2143) at (60:\r) {2143\\$(0,1,0)$};
+\node[perm] (n2314) at (30:\r) {2314\\$(1,0,0)$};
+\node[perm] (n1342) at (0:\r) {1342\\$(2,1,0)$};
+\node[perm] (n1423) at (330:\r) {1423\\$(1,1,1)$};
+\node[perm] (n2431) at (300:\r) {2431\\$(2,0,1)$};
+\node[perm] (n3124) at (270:\r) {3124\\$(0,0,1)$};
+\node[perm] (n3241) at (240:\r) {3241\\$(0,1,1)$};
+\node[perm] (n3412) at (210:\r) {3412\\$(2,0,0)$};
+\node[perm] (n4132) at (180:\r) {4132\\$(1,1,0)$};
+\node[perm] (n4213) at (150:\r) {4213\\$(1,0,1)$};
+\node[perm] (n4321) at (120:\r) {4321\\$(2,1,1)$};
+
+% === 赤線：g1,g2による右掛け ===
+\begin{scope}[on background layer]
+  \path[redarrow]
+    (n1234) edge (n1423)
+    (n2143) edge (n2314)
+    (n2314) edge (n2431)
+    (n1342) edge (n4321)
+    (n1423) edge (n2431)
+    (n2431) edge (n3412)
+    (n3124) edge (n2143)
+    (n3241) edge (n4213)
+    (n3412) edge (n3241)
+    (n4132) edge (n4213)
+    (n4213) edge (n4321)
+    (n4321) edge (n4132);
+\end{scope}
+
+% === 青線：g3による右掛け ===
+\begin{scope}[on background layer]
+  \path[bluearrow]
+    (n1234) edge (n3124)
+    (n2143) edge (n3241)
+    (n2314) edge (n4213)
+    (n1342) edge (n3412)
+    (n1423) edge (n4321)
+    (n2431) edge (n2431)
+    (n3124) edge (n1234)
+    (n3241) edge (n2143)
+    (n3412) edge (n1342)
+    (n4132) edge (n2314)
+    (n4213) edge (n1423)
+    (n4321) edge (n3241);
+\end{scope}
+
+% === 凡例 ===
+\node[anchor=west] at (6,4) {
+  \begin{tabular}{l}
+    \tikz\draw[redarrow] (0,0)--(0.5,0);~$g_1,g_2$ による右掛け\\
+    \tikz\draw[bluearrow] (0,0)--(0.5,0);~$g_3$ による右掛け
+  \end{tabular}
+};
+
+\end{tikzpicture}
+\caption{$A_4$ の構造（$g_1,g_2,g_3$ による右作用）}
+\end{figure}
+
+
+\end{document}
